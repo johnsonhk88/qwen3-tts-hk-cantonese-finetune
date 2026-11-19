@@ -14,3 +14,5 @@ jiwer
 tqdm
 gradio
 peft
+pyyaml
+scikit-learn

@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  # Host NVML exporter (monitoring/gpu_exporter.py). Docker scrapes the GPU machine.
+  - job_name: gpu_nvml
+    static_configs:
+      - targets: ["host.docker.internal:9401"]
+
+  # Optional DCGM (docker compose --profile dcgm).
+  - job_name: dcgm
+    static_configs:
+      - targets: ["dcgm-exporter:9400"]

@@ -30,6 +30,12 @@ Dataset-Cantonese-Training/train_with_codes.jsonl
 # data files
 *.parquet
 models/
+artifacts/*
+!artifacts/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
 
 # C extensions
 *.so

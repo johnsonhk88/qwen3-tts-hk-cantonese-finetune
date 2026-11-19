@@ -1,0 +1,24 @@
+# Multi-speaker LoRA. Requires speaker_id on every train JSONL line
+# (run: ./scripts/run.sh cluster --config configs/experiments/lora_multi.yaml).
+
+run:
+  experiment: Qwen3-TTS-LoRA-Finetune
+
+data:
+  speaker_mode: multi
+  speaker_name: null
+
+model:
+  output_dir: Dataset-Cantonese-Training/output_hk_cantonese_multi_lora
+
+train:
+  method: lora
+  lr: 2.0e-4
+  lora_rank: 8
+  lora_alpha: 16
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 8
+
+eval:
+  checkpoint_dir: Dataset-Cantonese-Training/output_hk_cantonese_multi_lora/final_merged
+  output_dir: Dataset-Cantonese-Training/evaluation_results_lora_multi

@@ -1,0 +1,22 @@
+# Full fine-tuning (16+ GB VRAM).
+
+run:
+  experiment: Qwen3-TTS-Finetune
+
+data:
+  speaker_mode: single
+  speaker_name: hk_cantonese_speaker
+
+model:
+  output_dir: Dataset-Cantonese-Training/output_hk_cantonese
+
+train:
+  method: full
+  lr: 2.0e-6
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  num_epochs: 8
+
+eval:
+  checkpoint_dir: Dataset-Cantonese-Training/output_hk_cantonese/checkpoint-epoch-7
+  output_dir: Dataset-Cantonese-Training/evaluation_results_full

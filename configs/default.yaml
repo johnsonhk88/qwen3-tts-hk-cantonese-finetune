@@ -1,0 +1,65 @@
+# Shared defaults. Experiment YAMLs overlay this file.
+
+run:
+  tracking_uri: "${MLFLOW_TRACKING_URI:-http://localhost:5000}"
+  experiment: Qwen3-TTS-LoRA-Finetune
+
+data:
+  root: Dataset-Cantonese-Training
+  audio_dir: Dataset-Cantonese-Training/audio
+  parquet_path: Dataset-Cantonese-Training/train-00000-of-00001.parquet
+  raw_jsonl: Dataset-Cantonese-Training/train_raw.jsonl
+  train_jsonl: Dataset-Cantonese-Training/train_prepared.jsonl
+  eval_jsonl: Dataset-Cantonese-Training/eval_prepared.jsonl
+  duration_report: Dataset-Cantonese-Training/train_prepared_audio_lengths.csv
+  tokenizer_path: Dataset-Cantonese-Training/Qwen3-TTS-Tokenizer-12Hz
+  device: cuda:0
+  min_duration: 5.0
+  max_duration: 30.0
+  eval_ratio: 0.1
+  seed: 42
+  speaker_mode: single
+  speaker_name: hk_cantonese_speaker
+  batch_size: 4
+  strict: false
+  write_eval: true
+  cluster:
+    distance_threshold: 0.30
+    pretrained_dir: Dataset-Cantonese-Training/pretrained_models/spkrec-ecapa-voxceleb
+
+model:
+  init_model_path: Dataset-Cantonese-Training/Qwen3-TTS-12Hz-0.6B-Base
+  output_dir: Dataset-Cantonese-Training/output_hk_cantonese_lora
+
+train:
+  method: lora
+  batch_size: 1
+  lr: 2.0e-4
+  num_epochs: 10
+  gradient_accumulation_steps: 8
+  lora_rank: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  warmup_ratio: 0.1
+  attn_implementation: sdpa
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  log_every: 10
+  speaker_slot_start: 3000
+
+eval:
+  checkpoint_dir: Dataset-Cantonese-Training/output_hk_cantonese_lora/final_merged
+  test_jsonl: Dataset-Cantonese-Training/eval_prepared.jsonl
+  output_dir: Dataset-Cantonese-Training/evaluation_results
+  language: chinese
+  max_samples: null
+  skip_speaker_sim: false
+  skip_utmos: false
+
+serve:
+  mode: app
+  host: 0.0.0.0
+  port: 7860
+  asr_model: Dataset-Cantonese-Training/Qwen3-ASR-0.6B
+  tts_model: Dataset-Cantonese-Training/Qwen3-TTS-12Hz-0.6B-Base
+  no_flash_attn: false
